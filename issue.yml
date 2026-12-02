@@ -1,0 +1,47 @@
+---
+- name: remplaca a content of the file
+  hosts: dev,test,prod
+  become: true
+  tasks:
+
+
+    - name: Touch a file issue
+      ansible.builtin.file:
+        path: /etc/issue
+        state: touch
+
+
+- name: remplaca a content of the file
+  hosts: dev
+  become: true
+  tasks:
+    - name: Copy using inline content
+      ansible.builtin.copy:
+        content: 'Developement'
+        dest: /etc/issue
+
+
+- name: remplaca a content of the file
+  hosts: test
+  become: true
+  tasks:
+    - name: Copy using inline content
+      ansible.builtin.copy:
+        content: 'Test'
+        dest: /etc/issue
+- name: remplaca a content of the file
+  hosts: prod
+  become: true
+  tasks:
+    - name: Copy using inline content
+      ansible.builtin.copy:
+        content: 'Production'
+        dest: /etc/issue
+
+
+
+
+
+
+
+
