@@ -1,0 +1,35 @@
+---
+- name: question 1 repo
+  hosts: all
+  become: true
+
+
+  tasks:
+
+    - name: Import a key from a url
+      ansible.builtin.rpm_key:
+        state: present
+        key: http://content.example.com/rhel9.0/x86_64/dvd/RPM-GPG-KEY-redhat-release
+
+    - name: BaseOS repo
+      ansible.builtin.yum_repository:
+        name: BaseOS-internal
+        description: BaseOS
+        file: BaseOS
+        baseurl: http://content/rhel9.0/x86_64/dvd/BaseOS
+        gpgkey: http://content.example.com/rhel9.0/x86_64/dvd/RPM-GPG-KEY-redhat-release
+        gpgcheck: yes
+        enabled: true
+
+    - name: APPStream repo
+      ansible.builtin.yum_repository:
+        name: AppStream-internal
+        description: App Description
+        file: AppSream
+        baseurl: http://content/rhel9.0/x86_64/dvd/AppStream
+        gpgkey: http://content.example.com/rhel9.0/x86_64/dvd/RPM-GPG-KEY-redhat-release
+        gpgcheck: yes
+        enabled: true
+
+
+
