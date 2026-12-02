@@ -15,6 +15,7 @@
         path: /devweb
         state: directory
         mode: '2775'
+        owner: root
         group: devops
         setype: httpd_sys_content_t
 
