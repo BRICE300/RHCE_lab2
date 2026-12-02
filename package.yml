@@ -1,0 +1,43 @@
+---
+- name: install multiple package and update
+  hosts: dev,test
+  become: true
+
+  tasks: 
+
+    - name: install php and mariadb-server
+      ansible.builtin.dnf:
+        name:
+          - php
+          - mariadb-server
+        state: latest
+
+- name: install developement tools
+  hosts: prod
+  become: true
+
+
+  tasks:
+
+    - name: Install the Development tools package group
+      ansible.builtin.dnf:
+        name: '@Development tools'
+        state: present
+- name: update all package
+  hosts: dev
+  become: true
+
+
+  tasks:
+
+    - name: Upgrade all packages
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+
+
+
+ 
+
+
+
