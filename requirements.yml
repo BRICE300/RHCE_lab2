@@ -1,0 +1,7 @@
+---
+
+- src: https://github.com/RedHatRanger/balancer.git
+  name: balancer
+- src: https://github.com/RedHatRanger/phpinfo.git
+  name: phpinfo
+
