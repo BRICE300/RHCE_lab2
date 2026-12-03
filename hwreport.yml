@@ -1,0 +1,35 @@
+---
+- name: create a hardware report
+  hosts: all 
+  become: true
+
+
+  tasks:
+    - name: Download hwreport file
+      ansible.builtin.get_url:
+        url: https://raw.githubusercontent.com/RedHatRanger/RHCE9Vagrant/main/rhce-practice-questions/golden_files/hwreport.txt
+        dest: /etc/hwreport.txt
+
+    - name: Replace old hostname with new hostname (requires Ansible >= 2.4)
+      ansible.builtin.replace:
+        path: /etc/hwreport.txt
+        regexp: "{{ item.oldvalue }}"
+        replace: "{{ item.newvalue }}"
+      loop:
+        - oldvalue: hostname
+          newvalue: "{{ ansible_hostname | default ('NONE')}}"
+        - oldvalue: biosversion
+          newvalue: "{{ ansible_bios_version | default ('NONE')}}"
+        - oldvalue: memory
+          newvalue: "{{ ansible_memtotal_mb | default ('NONE')}}"
+        - oldvalue: vdasize
+          newvalue: "{{ ansible_devices.vda.size | default ('NONE')}}"
+        - oldvalue: vdbsize
+          newvalue: "{{ ansible_devices.vdb.size | default ('NONE')}}"
+
+
+
+
+
+
+
