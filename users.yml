@@ -1,0 +1,51 @@
+---
+- name: create user whit a file
+  hosts: dev,test
+  become: true
+  vars_files:
+    - user_list.yml
+    - vault.yml
+
+  tasks:
+
+    - name: creation of a group opsdev
+      ansible.builtin.group:
+        name: opsdev
+        state: present
+
+    - name: Add the user to the opsdev group
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        password: "{{ pw_developer | password_hash('sha512') }}"
+        group: opsdev
+      loop: "{{ users }}"
+      when: item.job == 'developer'
+
+
+- name: create user whit a file
+  hosts: prod
+  become: true
+  vars_files:
+    - user_list.yml
+    - vault.yml
+      
+  tasks:
+
+    - name: creation of a group opsdev
+      ansible.builtin.group:
+        name: opsdev
+        state: present
+
+    - name: Add the user to the prod node
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        password: "{{ pw_manager | password_hash('sha512') }}"
+        group: opsdev
+      loop: "{{ users }}"
+      when: item.job == 'manager'
+
+
+
+
+
+
