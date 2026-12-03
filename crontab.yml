@@ -1,0 +1,24 @@
+---
+- name: create a user with a crontab
+  hosts: all
+  become: true
+
+
+  tasks:
+
+    - name: create a user rhel
+      ansible.builtin.user:
+        name: rhel
+        state: present
+
+
+    - name: Creates a cron file under /etc/cron.d
+      ansible.builtin.cron:
+        name: "logger job"
+        weekday: "*"
+        minute: "*/2"
+        hour: "*"
+        user: rhel
+        job: logger "EX294 in progress"
+
+
