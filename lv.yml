@@ -1,0 +1,63 @@
+---
+- name: create a logical volume
+  hosts: node1
+  become: true
+
+  tasks:
+
+    - name: Create a volume group on top of /dev/sdb with physical extent size 2G
+      community.general.lvg:
+        vg: research
+        pvs: /dev/sdb
+        pesize: 2000M
+
+    - name: when vg is prensent
+      ansible.builtin.debug:
+        msg: "device is not present"
+      when: ansible_lvm.vgs.research is not defined
+    - name: Create LV with fallback
+
+      block:
+
+        - name: Create a logical volume of 512m
+          community.general.lvol:
+            vg: research
+            lv: data
+            size: 7000M
+            state: present
+
+
+      rescue:
+
+        - name:  vg is not prensent
+          ansible.builtin.debug:
+            msg: "cold not create data"
+
+        - name: Create a logical volume of 512m
+          community.general.lvol:
+            vg: research
+            lv: data
+            size: 800M
+            state: present
+
+    - name: Create a ext2 filesystem on /dev/sdb1
+      community.general.filesystem:
+        fstype: ext4
+        dev: /dev/research/data
+      when: ansible_lvm.vgs.research is defined
+
+
+
+
+
+
+      
+
+
+
+
+
+
+
+
+
